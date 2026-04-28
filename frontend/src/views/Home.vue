@@ -16,7 +16,13 @@
           <el-avatar :size="40" class="user-avatar">
             <el-icon><User /></el-icon>
           </el-avatar>
-          <span class="user-name">{{ userStore.user?.nickname || userStore.user?.username }}</span>
+          <div class="user-info">
+            <span class="user-name">{{ userStore.user?.nickname || userStore.user?.username }}</span>
+            <div class="user-favorability">
+              <el-icon><Heart /></el-icon>
+              <span>{{ userStore.user?.totalFavorability || 0 }}</span>
+            </div>
+          </div>
           <el-button type="danger" text @click="logout">退出</el-button>
         </template>
       </div>
@@ -454,9 +460,27 @@ function logout() {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   }
   
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
   .user-name {
     color: white;
     font-weight: 500;
+  }
+  
+  .user-favorability {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    
+    .el-icon {
+      color: #ff6b6b;
+    }
   }
 }
 

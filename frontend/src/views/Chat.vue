@@ -196,6 +196,17 @@ import api from '@/utils/api'
 const router = useRouter()
 const userStore = useUserStore()
 
+const identityIconMap = {
+  0: '🌍',
+  1: '💰',
+  2: '🎭',
+  3: '🔬',
+  4: '📚',
+  5: '🎨',
+  6: '⚽',
+  7: '⭐'
+}
+
 const activeTab = ref('channel')
 const selectedChannel = ref(null)
 const selectedUser = ref(null)
@@ -246,7 +257,7 @@ async function fetchIdentities() {
         return {
           id: id.id,
           name: id.name,
-          icon: id.icon,
+          icon: identityIconMap[id.id] || existingChannel?.icon || '❓',
           color: id.color,
           lastMsg: existingChannel?.lastMsg || '暂无消息',
           lastTime: existingChannel?.lastTime || '',

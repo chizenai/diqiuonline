@@ -24,6 +24,7 @@ D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\entity\I
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\mapper\IdentityMapper.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\mapper\TaskMapper.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\entity\ChatMessage.java
+D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\controller\InitController.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\entity\Favorability.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\service\UserService.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\service\FavorabilityService.java
