@@ -3,11 +3,13 @@ D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\service\
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\service\ChatMessageService.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\controller\TaskController.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\entity\User.java
+D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\service\UserTaskService.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\controller\FavorabilityController.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\mapper\FavorabilityMapper.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\controller\UserController.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\DiqiuonlineApplication.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\common\Result.java
+D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\service\impl\UserTaskServiceImpl.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\service\impl\IdentityServiceImpl.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\service\impl\UserServiceImpl.java
 D:\xm\新建文件夹\diqiuonline\backend\src\main\java\com\diqiuonline\service\TaskService.java

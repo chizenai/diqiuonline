@@ -154,7 +154,7 @@ function initEarth() {
     antialias: true,
     alpha: true
   })
-  renderer.setSize(400, 400)
+  renderer.setSize(300, 300)
   renderer.setPixelRatio(window.devicePixelRatio)
 
   const ambientLight = new THREE.AmbientLight(0x333333)
@@ -462,22 +462,24 @@ function logout() {
 
 .main-content {
   padding-top: 80px;
-  padding-bottom: 60px;
+  padding-bottom: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  overflow-y: auto;
+  justify-content: center;
+  overflow: hidden;
   height: 100vh;
+  gap: 10px;
 }
 
 .hero-section {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
   
   .hero-title {
-    font-size: 56px;
+    font-size: 42px;
     font-weight: 800;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     
     .gradient-text {
       background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
@@ -489,7 +491,7 @@ function logout() {
   }
   
   .hero-subtitle {
-    font-size: 16px;
+    font-size: 14px;
     color: rgba(255, 255, 255, 0.8);
     letter-spacing: 2px;
   }
@@ -497,12 +499,12 @@ function logout() {
 
 .earth-container {
   position: relative;
-  margin: 10px 0 20px 0;
+  margin: 5px 0 10px 0;
   
   .earth-wrapper {
     position: relative;
-    width: 400px;
-    height: 400px;
+    width: 300px;
+    height: 300px;
     border-radius: 50%;
     display: flex;
     align-items: center;
