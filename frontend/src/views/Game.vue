@@ -15,7 +15,7 @@
         <div class="profile-info">
           <span class="profile-name">{{ userStore.user?.nickname || userStore.user?.username }}</span>
           <div class="profile-identity" :style="{ color: currentIdentity?.color }">
-            {{ currentIdentity?.icon }} {{ currentIdentity?.name }}
+            {{ identityIconMap[currentIdentity?.id] || '❓' }} {{ currentIdentity?.name }}
           </div>
         </div>
         <div class="profile-favorability">
@@ -250,6 +250,15 @@ import api from '@/utils/api'
 
 const router = useRouter()
 const userStore = useUserStore()
+
+const identityIconMap = {
+  1: '💰',
+  2: '🎭',
+  3: '🔬',
+  4: '📚',
+  5: '🎨',
+  6: '⚽'
+}
 
 const activeMenu = ref('home')
 const showTaskDrawer = ref(false)

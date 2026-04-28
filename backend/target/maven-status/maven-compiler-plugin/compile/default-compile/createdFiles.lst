@@ -1,6 +1,7 @@
 com\diqiuonline\service\impl\FavorabilityServiceImpl.class
 com\diqiuonline\controller\IdentityController.class
 com\diqiuonline\service\IdentityService.class
+com\diqiuonline\controller\InitController.class
 com\diqiuonline\controller\UserController.class
 com\diqiuonline\DiqiuonlineApplication.class
 com\diqiuonline\mapper\ChatMessageMapper.class
