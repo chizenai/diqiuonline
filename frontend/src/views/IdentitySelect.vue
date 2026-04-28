@@ -170,7 +170,9 @@ function goBack() {
   background: linear-gradient(180deg, #0c1445 0%, #1a237e 50%, #283593 100%);
   position: relative;
   overflow-x: hidden;
-  padding-bottom: 120px;
+  padding-bottom: 150px;
+  overflow-y: auto;
+  height: 100vh;
 }
 
 .particles-bg {

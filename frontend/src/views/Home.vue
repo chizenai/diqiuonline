@@ -473,10 +473,12 @@ function logout() {
 
 .main-content {
   padding-top: 100px;
+  padding-bottom: 80px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 100vh;
+  overflow-y: auto;
+  height: 100vh;
 }
 
 .hero-section {

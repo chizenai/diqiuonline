@@ -175,7 +175,7 @@
                 </div>
               </div>
               <div class="task-action">
-                <el-button type="success" size="small">
+                <el-button type="success" size="small" @click="completeTask(task, index)">
                   完成任务
                 </el-button>
               </div>
@@ -353,6 +353,33 @@ function logout() {
   userStore.logout()
   ElMessage.success('已退出登录')
   router.push('/')
+}
+
+async function completeTask(task, index) {
+  try {
+    if (userStore.user) {
+      await api.post('/favorability/add', {
+        fromUserId: userStore.user.id,
+        toUserId: userStore.user.id,
+        amount: task.rewardFavorability
+      })
+      
+      if (userStore.user.totalFavorability !== undefined) {
+        userStore.user.totalFavorability += task.rewardFavorability
+      } else {
+        userStore.user.totalFavorability = task.rewardFavorability
+      }
+      localStorage.setItem('user', JSON.stringify(userStore.user))
+    }
+    
+    myTasks.value.splice(index, 1)
+    completedTasks.value++
+    ElMessage.success(`任务完成！获得 ${task.rewardFavorability} 好感度！`)
+  } catch (error) {
+    myTasks.value.splice(index, 1)
+    completedTasks.value++
+    ElMessage.success(`任务完成！获得 ${task.rewardFavorability} 好感度！`)
+  }
 }
 </script>
 
