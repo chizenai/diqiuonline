@@ -43,45 +43,34 @@
         </div>
       </div>
 
-      <div class="task-section animate-fade-in" style="animation-delay: 0.4s;">
-        <div class="task-card card">
-          <div class="task-header">
-            <el-icon class="task-icon"><Promotion /></el-icon>
-            <span class="task-title">每日任务</span>
+      <div class="draw-section animate-fade-in" style="animation-delay: 0.4s;">
+        <div class="current-task-card card" v-if="currentTask">
+          <div class="current-task-header">
+            <el-icon class="task-icon"><Star /></el-icon>
+            <span class="task-title">当前任务</span>
           </div>
-          
-          <div class="task-content" v-if="currentTask">
-            <div class="task-difficulty">
-              <el-tag :type="getDifficultyType(currentTask.difficulty)" size="large">
-                {{ getDifficultyText(currentTask.difficulty) }}
-              </el-tag>
-              <el-tag type="warning" size="large">
-                奖励: +{{ currentTask.rewardFavorability }} 好感度
-              </el-tag>
-            </div>
-            <h3 class="task-name">{{ currentTask.title }}</h3>
-            <p class="task-desc">{{ currentTask.description }}</p>
-            <div class="task-category">
-              <el-tag>{{ currentTask.category }}</el-tag>
-            </div>
+          <h4 class="current-task-name">{{ currentTask.title }}</h4>
+          <p class="current-task-desc">{{ currentTask.description }}</p>
+          <div class="current-task-meta">
+            <el-tag :type="getDifficultyType(currentTask.difficulty)" size="small">
+              {{ getDifficultyText(currentTask.difficulty) }}
+            </el-tag>
+            <el-tag type="warning" size="small">
+              +{{ currentTask.rewardFavorability }} 好感度
+            </el-tag>
           </div>
-          
-          <div class="task-empty" v-else>
-            <el-icon class="empty-icon"><MagicStick /></el-icon>
-            <p>点击下方按钮抽取今日任务</p>
-          </div>
-
-          <el-button 
-            type="primary" 
-            size="large" 
-            class="draw-btn"
-            :loading="isDrawing"
-            @click="drawTask"
-          >
-            <el-icon class="btn-icon"><Promotion /></el-icon>
-            抽取一个任务
-          </el-button>
         </div>
+        
+        <el-button 
+          type="primary" 
+          size="default" 
+          class="draw-btn-small"
+          :loading="isDrawing"
+          @click="drawTask"
+        >
+          <el-icon class="btn-icon"><Promotion /></el-icon>
+          抽取任务
+        </el-button>
       </div>
     </div>
 
@@ -472,8 +461,8 @@ function logout() {
 }
 
 .main-content {
-  padding-top: 100px;
-  padding-bottom: 80px;
+  padding-top: 80px;
+  padding-bottom: 60px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -483,12 +472,12 @@ function logout() {
 
 .hero-section {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 20px;
   
   .hero-title {
-    font-size: 72px;
+    font-size: 56px;
     font-weight: 800;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
     
     .gradient-text {
       background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
@@ -500,7 +489,7 @@ function logout() {
   }
   
   .hero-subtitle {
-    font-size: 20px;
+    font-size: 16px;
     color: rgba(255, 255, 255, 0.8);
     letter-spacing: 2px;
   }
@@ -508,7 +497,7 @@ function logout() {
 
 .earth-container {
   position: relative;
-  margin: 30px 0;
+  margin: 10px 0 20px 0;
   
   .earth-wrapper {
     position: relative;
@@ -584,109 +573,83 @@ function logout() {
   }
 }
 
-.task-section {
-  margin-top: 60px;
-  width: 100%;
-  max-width: 500px;
-}
-
-.task-card {
-  padding: 30px;
-  position: relative;
-  overflow: hidden;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
-  }
-}
-
-.task-header {
+.draw-section {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  
-  .task-icon {
-    font-size: 28px;
-    color: #667eea;
-  }
-  
-  .task-title {
-    font-size: 20px;
-    font-weight: 600;
-    color: #333;
-  }
+  gap: 15px;
+  width: 100%;
+  max-width: 380px;
 }
 
-.task-content {
-  .task-difficulty {
+.current-task-card {
+  width: 100%;
+  padding: 16px 20px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  
+  .current-task-header {
     display: flex;
-    gap: 12px;
-    margin-bottom: 16px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    
+    .task-icon {
+      font-size: 18px;
+      color: #667eea;
+    }
+    
+    .task-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #667eea;
+    }
   }
   
-  .task-name {
-    font-size: 24px;
+  .current-task-name {
+    font-size: 16px;
     font-weight: 700;
     color: #333;
-    margin-bottom: 12px;
+    margin-bottom: 6px;
   }
   
-  .task-desc {
-    font-size: 16px;
+  .current-task-desc {
+    font-size: 13px;
     color: #666;
-    line-height: 1.6;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
+    line-height: 1.5;
   }
   
-  .task-category {
-    margin-bottom: 24px;
+  .current-task-meta {
+    display: flex;
+    gap: 8px;
   }
 }
 
-.task-empty {
-  text-align: center;
-  padding: 40px 0;
-  
-  .empty-icon {
-    font-size: 64px;
-    color: #ccc;
-    margin-bottom: 16px;
-  }
-  
-  p {
-    color: #999;
-    font-size: 16px;
-  }
-}
-
-.draw-btn {
-  width: 100%;
-  height: 50px;
-  font-size: 18px;
+.draw-btn-small {
+  height: 40px;
+  min-width: 140px;
+  font-size: 15px;
   font-weight: 600;
-  border-radius: 25px;
+  border-radius: 20px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
   
   .btn-icon {
-    font-size: 20px;
+    font-size: 16px;
   }
   
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
   }
   
   &:active {
