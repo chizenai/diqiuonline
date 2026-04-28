@@ -15,7 +15,7 @@
         <div class="profile-info">
           <span class="profile-name">{{ userStore.user?.nickname || userStore.user?.username }}</span>
           <div class="profile-identity" :style="{ color: currentIdentity?.color }">
-            {{ identityIconMap[currentIdentity?.id] || '❓' }} {{ currentIdentity?.name }}
+            {{ getIdentityIcon(currentIdentity?.id) }} {{ currentIdentity?.name || '未选择身份' }}
           </div>
         </div>
         <div class="profile-favorability">
@@ -257,7 +257,18 @@ const identityIconMap = {
   3: '🔬',
   4: '📚',
   5: '🎨',
-  6: '⚽'
+  6: '⚽',
+  '1': '💰',
+  '2': '🎭',
+  '3': '🔬',
+  '4': '📚',
+  '5': '🎨',
+  '6': '⚽'
+}
+
+function getIdentityIcon(id) {
+  if (!id) return '❓'
+  return identityIconMap[id] || '❓'
 }
 
 const activeMenu = ref('home')
