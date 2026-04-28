@@ -207,7 +207,7 @@ const channelMembers = computed(() => {
   return Math.floor(Math.random() * 50) + 10
 })
 
-const channels = ref([
+const allChannels = ref([
   { id: 1, name: '富商', icon: '💰', color: '#FFD700', lastMsg: '大家好，有人一起投资吗？', lastTime: '刚刚', unread: 3 },
   { id: 2, name: '官商', icon: '🎭', color: '#4169E1', lastMsg: '今天天气不错', lastTime: '10分钟前', unread: 0 },
   { id: 3, name: '科学家', icon: '🔬', color: '#32CD32', lastMsg: '最新研究成果分享', lastTime: '1小时前', unread: 5 },
@@ -215,6 +215,8 @@ const channels = ref([
   { id: 5, name: '艺术家', icon: '🎨', color: '#FF6347', lastMsg: '新作发布，求点评', lastTime: '2小时前', unread: 0 },
   { id: 6, name: '运动员', icon: '⚽', color: '#00CED1', lastMsg: '周末约球吗？', lastTime: '昨天', unread: 1 }
 ])
+
+const channels = ref([])
 
 const onlineUsers = ref([
   { id: 1, username: 'user1', nickname: '小明', online: true, lastMsg: '好的，明天见', lastTime: '5分钟前', unread: 2 },
@@ -229,21 +231,43 @@ onMounted(() => {
 
 async function fetchIdentities() {
   try {
+    const userIdentityId = userStore.user?.identityId
+    
+    if (!userIdentityId) {
+      ElMessage.warning('请先选择身份')
+      return
+    }
+    
     const response = await api.get('/identity/list')
     if (response.data.code === 200) {
       const identities = response.data.data
-      channels.value = identities.map((id, index) => ({
+      const allChannelsList = identities.map((id, index) => ({
         id: id.id,
         name: id.name,
         icon: id.icon,
         color: id.color,
-        lastMsg: channels.value[index]?.lastMsg || '暂无消息',
-        lastTime: channels.value[index]?.lastTime || '',
+        lastMsg: allChannels.value[index]?.lastMsg || '暂无消息',
+        lastTime: allChannels.value[index]?.lastTime || '',
         unread: Math.floor(Math.random() * 5)
       }))
+      
+      channels.value = allChannelsList.filter(ch => ch.id === userIdentityId)
+      
+      if (channels.value.length > 0) {
+        selectedChannel.value = channels.value[0]
+        loadMessages()
+      }
     }
   } catch (error) {
     console.error('获取身份列表失败')
+    const userIdentityId = userStore.user?.identityId
+    if (userIdentityId) {
+      channels.value = allChannels.value.filter(ch => ch.id === userIdentityId)
+      if (channels.value.length > 0) {
+        selectedChannel.value = channels.value[0]
+        loadMessages()
+      }
+    }
   }
 }
 
