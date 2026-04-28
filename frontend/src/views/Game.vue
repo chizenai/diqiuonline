@@ -273,6 +273,7 @@ const pageTitle = computed(() => {
 
 onMounted(() => {
   fetchIdentity()
+  loadMyTasks()
 })
 
 async function fetchIdentity() {
@@ -284,6 +285,18 @@ async function fetchIdentity() {
     }
   } catch (error) {
     console.error('获取身份信息失败')
+  }
+}
+
+async function loadMyTasks() {
+  if (!userStore.user?.id) return
+  try {
+    const response = await api.get(`/task/myTasks/${userStore.user.id}`)
+    if (response.data.code === 200) {
+      myTasks.value = response.data.data
+    }
+  } catch (error) {
+    console.error('加载任务列表失败')
   }
 }
 
@@ -305,12 +318,29 @@ async function drawTask() {
   }
 }
 
-function acceptTask() {
-  if (drawnTask.value) {
-    myTasks.value.push({ ...drawnTask.value })
-    ElMessage.success('任务已接受！')
-    showTaskDrawer.value = false
-    drawnTask.value = null
+async function acceptTask() {
+  if (!drawnTask.value || !userStore.user?.id) return
+  
+  try {
+    const response = await api.post('/task/accept', {
+      userId: userStore.user.id,
+      taskId: drawnTask.value.id
+    })
+    
+    if (response.data.code === 200) {
+      const taskData = {
+        ...drawnTask.value,
+        userTaskId: response.data.data.userTask.id
+      }
+      myTasks.value.push(taskData)
+      ElMessage.success('任务已接受！')
+      showTaskDrawer.value = false
+      drawnTask.value = null
+    } else {
+      ElMessage.error(response.data.message || '接受任务失败')
+    }
+  } catch (error) {
+    ElMessage.error('网络错误，请稍后重试')
   }
 }
 
@@ -356,29 +386,50 @@ function logout() {
 }
 
 async function completeTask(task, index) {
+  if (!task.userTaskId || !userStore.user?.id) {
+    ElMessage.error('任务信息不完整')
+    return
+  }
+  
   try {
-    if (userStore.user) {
-      await api.post('/favorability/add', {
-        fromUserId: userStore.user.id,
-        toUserId: userStore.user.id,
-        amount: task.rewardFavorability
-      })
-      
-      if (userStore.user.totalFavorability !== undefined) {
-        userStore.user.totalFavorability += task.rewardFavorability
-      } else {
-        userStore.user.totalFavorability = task.rewardFavorability
-      }
-      localStorage.setItem('user', JSON.stringify(userStore.user))
-    }
+    const response = await api.post('/task/complete', {
+      userTaskId: task.userTaskId,
+      userId: userStore.user.id
+    })
     
-    myTasks.value.splice(index, 1)
-    completedTasks.value++
-    ElMessage.success(`任务完成！获得 ${task.rewardFavorability} 好感度！`)
+    if (response.data.code === 200) {
+      const rewardFavorability = response.data.data.rewardFavorability
+      
+      try {
+        await api.post('/favorability/add', {
+          fromUserId: userStore.user.id,
+          toUserId: userStore.user.id,
+          amount: rewardFavorability
+        })
+        
+        if (userStore.user.totalFavorability !== undefined) {
+          userStore.user.totalFavorability += rewardFavorability
+        } else {
+          userStore.user.totalFavorability = rewardFavorability
+        }
+        localStorage.setItem('user', JSON.stringify(userStore.user))
+        
+        const newFavorability = userStore.user.totalFavorability || 0
+        if (newFavorability >= 30 && (newFavorability - rewardFavorability) < 30) {
+          ElMessage.success('恭喜！你的好感度达到30，解锁了精英频道！')
+        }
+      } catch (favError) {
+        console.error('更新好感度失败')
+      }
+      
+      myTasks.value.splice(index, 1)
+      completedTasks.value++
+      ElMessage.success(`任务完成！获得 ${rewardFavorability} 好感度！`)
+    } else {
+      ElMessage.error(response.data.message || '完成任务失败')
+    }
   } catch (error) {
-    myTasks.value.splice(index, 1)
-    completedTasks.value++
-    ElMessage.success(`任务完成！获得 ${task.rewardFavorability} 好感度！`)
+    ElMessage.error('网络错误，请稍后重试')
   }
 }
 </script>

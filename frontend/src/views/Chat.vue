@@ -208,6 +208,7 @@ const channelMembers = computed(() => {
 })
 
 const allChannels = ref([
+  { id: 0, name: '世界', icon: '🌍', color: '#667eea', lastMsg: '欢迎来到地球Online！', lastTime: '刚刚', unread: 0, isWorld: true },
   { id: 1, name: '富商', icon: '💰', color: '#FFD700', lastMsg: '大家好，有人一起投资吗？', lastTime: '刚刚', unread: 3 },
   { id: 2, name: '官商', icon: '🎭', color: '#4169E1', lastMsg: '今天天气不错', lastTime: '10分钟前', unread: 0 },
   { id: 3, name: '科学家', icon: '🔬', color: '#32CD32', lastMsg: '最新研究成果分享', lastTime: '1小时前', unread: 5 },
@@ -232,26 +233,56 @@ onMounted(() => {
 async function fetchIdentities() {
   try {
     const userIdentityId = userStore.user?.identityId
-    
-    if (!userIdentityId) {
-      ElMessage.warning('请先选择身份')
-      return
-    }
+    const userFavorability = userStore.user?.totalFavorability || 0
     
     const response = await api.get('/identity/list')
     if (response.data.code === 200) {
       const identities = response.data.data
-      const allChannelsList = identities.map((id, index) => ({
-        id: id.id,
-        name: id.name,
-        icon: id.icon,
-        color: id.color,
-        lastMsg: allChannels.value[index]?.lastMsg || '暂无消息',
-        lastTime: allChannels.value[index]?.lastTime || '',
-        unread: Math.floor(Math.random() * 5)
-      }))
       
-      channels.value = allChannelsList.filter(ch => ch.id === userIdentityId)
+      const worldChannel = allChannels.value.find(ch => ch.isWorld)
+      
+      const identityChannels = identities.map((id, index) => {
+        const existingChannel = allChannels.value.find(ch => ch.id === id.id)
+        return {
+          id: id.id,
+          name: id.name,
+          icon: id.icon,
+          color: id.color,
+          lastMsg: existingChannel?.lastMsg || '暂无消息',
+          lastTime: existingChannel?.lastTime || '',
+          unread: Math.floor(Math.random() * 5),
+          requiresFavorability: id.id === 7 ? 30 : 0
+        }
+      })
+      
+      let availableChannels = []
+      
+      if (worldChannel) {
+        availableChannels.push(worldChannel)
+      }
+      
+      if (userIdentityId) {
+        const userChannel = identityChannels.find(ch => ch.id === userIdentityId)
+        if (userChannel) {
+          availableChannels.push(userChannel)
+        }
+      }
+      
+      if (userFavorability >= 30) {
+        const advancedChannel = {
+          id: 7,
+          name: '精英',
+          icon: '⭐',
+          color: '#FFD700',
+          lastMsg: '欢迎加入精英频道！',
+          lastTime: '刚刚',
+          unread: 0,
+          isElite: true
+        }
+        availableChannels.push(advancedChannel)
+      }
+      
+      channels.value = availableChannels
       
       if (channels.value.length > 0) {
         selectedChannel.value = channels.value[0]
@@ -261,12 +292,41 @@ async function fetchIdentities() {
   } catch (error) {
     console.error('获取身份列表失败')
     const userIdentityId = userStore.user?.identityId
+    const userFavorability = userStore.user?.totalFavorability || 0
+    
+    let availableChannels = []
+    
+    const worldChannel = allChannels.value.find(ch => ch.isWorld)
+    if (worldChannel) {
+      availableChannels.push(worldChannel)
+    }
+    
     if (userIdentityId) {
-      channels.value = allChannels.value.filter(ch => ch.id === userIdentityId)
-      if (channels.value.length > 0) {
-        selectedChannel.value = channels.value[0]
-        loadMessages()
+      const userChannel = allChannels.value.find(ch => ch.id === userIdentityId)
+      if (userChannel) {
+        availableChannels.push(userChannel)
       }
+    }
+    
+    if (userFavorability >= 30) {
+      const advancedChannel = {
+        id: 7,
+        name: '精英',
+        icon: '⭐',
+        color: '#FFD700',
+        lastMsg: '欢迎加入精英频道！',
+        lastTime: '刚刚',
+        unread: 0,
+        isElite: true
+      }
+      availableChannels.push(advancedChannel)
+    }
+    
+    channels.value = availableChannels
+    
+    if (channels.value.length > 0) {
+      selectedChannel.value = channels.value[0]
+      loadMessages()
     }
   }
 }
